@@ -140,7 +140,7 @@ def about():
     return {'name': 'AgriSolar Atlas API', 'version': VERSION, 'author': 'Sri Sudheera Chitipolu, University of the Cumberlands',
             'coverage': 'California and Michigan, 1 km squares summarised from a 250 m model grid (EPSG:5070)',
             'classes': CLASS_DEF, 'crop_groups': FIT,
-            'methods': 'Gradient-boosted positive-unlabeled models of development pressure trained on solar built 2017-2023 (USPVDB) with 2016 predictors; '
+            'methods': 'Gradient-boosted positive-unlabeled models of development pressure trained on solar built 2017-2025 (USPVDB) with 2016 predictors; '
                        'spatial 50 km block cross-validation; crop shade-response groups from Laub et al. (2022); grazing evidence from Andrew et al. (2021).',
             'sources': ['USPVDB (Fujita et al., 2023)', 'USDA NASS Cropland Data Layer 2016, 2025', 'Global Solar Atlas 2.0', 'USGS 3DEP', 'HIFLD archive (c. 2021)',
                         'PAD-US 4.1', 'California FMMP 2022', 'NRCS gNATSGO (2026)', 'CA DWR SGMA 2019', 'LBNL Queued Up (data through 2025)', 'CDC PLACES 2025', 'USDA ERS Food Access Research Atlas'],

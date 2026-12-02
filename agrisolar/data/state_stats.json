@@ -1,0 +1,76 @@
+{
+ "CA": {
+  "name": "California",
+  "farmland_share_under_2017_2023_solar": "48.6% (95% CI 25.5-75.3), mainly fallow land, rangeland and shrubland",
+  "top5_on_high_quality_farmland": {
+   "background": "17.5%",
+   "physical_opportunity_cropblind_model": "40.5%",
+   "observed_siting_full_model": "24.5% (16.6-32.3)"
+  },
+  "classes_top5_acres": {
+   "at_risk": 610000,
+   "savable": 927000,
+   "safe": 952000
+  },
+  "agrivoltaic_fit": {
+   "at_risk_farmland_shade_benefit_produce": "20.9% (117,209 acres)",
+   "at_risk_farmland_shade_sensitive": "8.5%",
+   "savable_farmland_forage_grazing": "50.6%",
+   "at_risk_farmland_in_critically_overdrafted_basins": "80.7%"
+  },
+  "queue_through_2025": {
+   "requests": 1302,
+   "withdrawn_share": "73.7%",
+   "active_GW": 64.1,
+   "operational_GW": 14.4
+  },
+  "model_skill_spatial_cv": {
+   "AUC": 0.933,
+   "average_precision": 0.365,
+   "base_rate": 0.024
+  },
+  "data_gaps": [
+   "No machine-readable local solar rules for about 73% of residents (county-level 2025 LLM-collected data cover 14 of 58 counties)",
+   "Substation locations restricted since spring 2023"
+  ],
+  "farmland_quality_source": "California FMMP 2022 (Prime, Statewide, Unique)"
+ },
+ "MI": {
+  "name": "Michigan",
+  "farmland_share_under_2017_2023_solar": "90.3% (95% CI 87.9-91.8), mostly corn and soybeans; about 24,400 t of grain per year forgone",
+  "top5_on_high_quality_farmland": {
+   "background": "24.7%",
+   "physical_opportunity_cropblind_model": "48.9%",
+   "observed_siting_full_model": "66.2% (58.9-71.8)"
+  },
+  "classes_top5_acres": {
+   "at_risk": 865000,
+   "savable": 313000,
+   "safe": 128000
+  },
+  "agrivoltaic_fit": {
+   "at_risk_farmland_shade_sensitive_corn_soy": "73.3%",
+   "at_risk_farmland_shade_benefit_produce": "1.5% (11,963 acres)",
+   "savable_farmland_forage_grazing": "30.9%",
+   "savable_farmland_shade_sensitive": "54.5%"
+  },
+  "queue_through_2025": {
+   "requests": 313,
+   "withdrawn_share": "46.6%",
+   "active_GW": 25.2,
+   "operational_GW": 0.74,
+   "active_MW_vs_county_cropland_spearman": 0.7
+  },
+  "model_skill_spatial_cv": {
+   "AUC": 0.91,
+   "average_precision": 0.257,
+   "base_rate": 0.006
+  },
+  "data_gaps": [
+   "No public statewide farmland-quality map from the state; this atlas uses the NRCS soil survey (gNATSGO) farmland classes on farmed land",
+   "PA 116 farmland agreements public only near state highways",
+   "Substation locations restricted since spring 2023"
+  ],
+  "farmland_quality_source": "NRCS gNATSGO (Oct 2026): prime (incl. conditional), statewide and unique soils on land farmed in 2016"
+ }
+}
