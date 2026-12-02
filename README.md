@@ -5,7 +5,7 @@ Code, analysis pipeline and the AgriSolar Atlas (interactive map, web API and MC
 > Chitipolu, S. S. (2026). *Solar Development on High-Quality Farmland and Agrivoltaic Potential in California and Michigan Using Machine Learning*. University of the Cumberlands.
 
 - **Live atlas:** https://agrisolar-atlas.vercel.app (map at `/`, API docs at `/docs`, MCP endpoint at `/mcp`)
-- **Archive DOI:** to be added (Zenodo)
+- **Archive DOI:** https://doi.org/10.5281/zenodo.24756067 (Zenodo)
 
 ## Contents
 - `pipeline/` — numbered Python scripts (01 → 40), run in order. `config.py` reads the data folder from the `FVP_DATA` environment variable (default `C:\Research_Data\FoodVsPower\Data`); scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Script 02 is resumable (re-run until DONE). Scripts 33a (Google Earth Engine, JavaScript) and 33b export and evaluate the AlphaEarth satellite-embedding baseline.
