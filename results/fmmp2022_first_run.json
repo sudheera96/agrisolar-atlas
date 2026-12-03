@@ -1,0 +1,17 @@
+{
+ "note": "California results from the first run, which used the FMMP 2022 farmland map (kept only for the comparison in notebook 04).",
+ "CA": {
+  "spatial_cv_AUC_AP_full_model": [
+   0.929,
+   0.369
+  ],
+  "bootstrap_spatial_cv_AP": [
+   0.399,
+   0.248,
+   0.551
+  ],
+  "top5_share_hq_farmland_full_model": 0.245,
+  "top5_share_hq_farmland_crop_blind": 0.405,
+  "farmland_layers_permutation_importance_pct": 14.2
+ }
+}

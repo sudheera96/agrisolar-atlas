@@ -34,4 +34,7 @@ if len(sys.argv) > 1 and sys.argv[1] == 'cv':
             w = np.where(y[tr] == 1, (y[tr] == 0).sum() / max(1, y[tr].sum()), 1.0)
             p[te] = lgb.LGBMClassifier(**PAR).fit(df.iloc[tr][fs], y[tr], sample_weight=w).predict_proba(df.iloc[te][fs])[:, 1]
         out[k] = {'n_features': len(fs), 'AUC': round(roc_auc_score(y, p), 3), 'AP': round(average_precision_score(y, p), 3)}; print(k, out[k], flush=True)
-    json.dump({'diagnostics': res, 'spatial_cv_50km': out}, open(OUT / f'fmmp_vintage_checks_{only or "all"}.json', 'w'), indent=1)
+    # one results file; each run is stored under the farmland map it used (set FVP_MAP=map_2022 or map_2016)
+    f = OUT / 'fmmp_vintage_checks.json'; allres = json.load(open(f)) if f.exists() else {}
+    m = allres.setdefault(__import__('os').environ.get('FVP_MAP', 'map_2016'), {'diagnostics': res, 'spatial_cv_50km': {}})
+    m['diagnostics'] = res; m['spatial_cv_50km'].update(out); json.dump(allres, open(f, 'w'), indent=1)
