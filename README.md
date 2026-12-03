@@ -7,11 +7,24 @@ Code, analysis pipeline and the AgriSolar Atlas (interactive map, web API and MC
 - **Live atlas:** https://agrisolar-atlas.vercel.app (map at `/`, API docs at `/docs`, MCP endpoint at `/mcp`)
 - **Archive DOI:** https://doi.org/10.5281/zenodo.24756067 (Zenodo)
 
-## Contents
-- `notebooks/` — **executed notebooks with code, tables and figures together** (open them on GitHub to see the results without running anything): 01 pipeline and data, 02 validation, 03 opportunity vs siting (Figures 3-5), 04 the farmland-map date check (FMMP 2022 vs 2016), 05 transfer and SHAP (Figures 7-8), 06 atlas layers.
-- `figures/` and `results/` — the figures and the JSON result files the notebooks read.
-- `pipeline/` — numbered Python scripts (01 → 44), run in order (`build_notebooks.py` and `run_nb.py` rebuild the notebooks). `config.py` reads the data folder from the `FVP_DATA` environment variable (default `C:\Research_Data\FoodVsPower\Data`); scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Script 02 is resumable (re-run until DONE). Scripts 33a (Google Earth Engine, JavaScript) and 33b export and evaluate the AlphaEarth satellite-embedding baseline.
-- `agrisolar/` — FastAPI app (`app.py`, `api/`), static map (`public/`), precomputed 1 km layers and county summaries (`data/`), Vercel configuration. See `agrisolar/README.md`.
+## How the analysis works
+
+![Pipeline: ingest public data, build a 250 m grid, learn two models per state, validate, produce outputs](figures/fig1_pipeline_v2.png)
+
+*Figure 1. The pipeline. The figure is drawn by `pipeline/38_fig1_pipeline.py` and shown, with its code, in `notebooks/01_pipeline_and_data.ipynb`.*
+
+## What is in this repository (start here)
+| Folder | What it is | Who it is for |
+|---|---|---|
+| `notebooks/` | **Start here.** Six executed notebooks: each shows the code and, right below it, the table or figure it produced. Open them on GitHub; nothing needs to be run. | Readers and reviewers |
+| `figures/` | The paper's figures as image files | Anyone |
+| `results/` | The result numbers (JSON) that the notebooks and figures read | Anyone checking a number |
+| `pipeline/` | The numbered scripts (01 to 44) that do the real work: build the grid, train models, make results. Run in order to reproduce everything from the raw data. | Anyone re-running the study |
+| `agrisolar/` | The web app: interactive map, API and MCP server | Users of the atlas |
+
+**Notebook vs script:** a script (`.py`) does one job and writes files. A notebook (`.ipynb`) shows code, results and figures together on one page, so it reads like a lab report. The notebooks use the scripts' outputs and are rebuilt with `pipeline/build_notebooks.py`.
+
+Pipeline notes: `config.py` reads the data folder from the `FVP_DATA` environment variable (default `C:\Research_Data\FoodVsPower\Data`); scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Script 02 is resumable (re-run until DONE). Scripts 33a (Google Earth Engine, JavaScript) and 33b export and evaluate the AlphaEarth satellite-embedding baseline.
 
 ## Farmland map date
 California's farmland layer is the 2016 FMMP map. The 2022 map was drawn after most of the solar was built and inflated California accuracy (AP 0.369 vs 0.306); notebook 04 shows the comparison.
