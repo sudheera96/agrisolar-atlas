@@ -1,4 +1,4 @@
-"""Rule-based opportunity check (Dec 3, 2026): does a simple suitability rule (no model, no siting labels) give the same
+"""Rule-based opportunity check: does a simple suitability rule (no model, no siting labels) give the same
 overlap with high-quality farmland as the crop-blind model? Sample-based: uses the random unlabeled sample in the train table.
 Score = z(GHI) - z(slope) - z(log distance to any transmission line). Same exclusions as the main analysis where available."""
 import json, numpy as np, pandas as pd

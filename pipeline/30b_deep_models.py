@@ -1,6 +1,6 @@
 """RQ4: deep models vs gradient boosting under the same spatial 50 km block CV (5 folds), primary features (no zoning).
 Models: LightGBM (tabular), MLP (tabular), CNN (9x9-cell multi-band patch, 2.25 km context) + tabular branch.
-Sample: all positives + random unlabeled (CA 60,000; MI 50,000). Run in the cloud workspace (PyTorch CPU)."""
+Sample: all positives + random unlabeled (CA 60,000; MI 50,000). Requires PyTorch (CPU is enough)."""
 import sys, json, time, numpy as np, pandas as pd, lightgbm as lgb, torch, torch.nn as nn
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score

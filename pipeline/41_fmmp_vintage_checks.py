@@ -1,5 +1,5 @@
-"""California farmland-layer vintage checks (Dec 3, 2026). Uses existing outputs only; no new data.
-(1) County-coverage proxy: share of cells cropped in 2016 with NO FMMP 2022 class mapped (FMMP 2022 covers 47 of 58 counties).
+"""California farmland-layer vintage checks.
+(1) County-coverage proxy: share of cells cropped in 2016 with NO FMMP 2022 class mapped .
 (2) Cropped-in-2016 cells: share on FMMP high-quality (P+S+U>=0.5) and on Williamson Act, solar cells vs unlabeled sample.
 (3) Spatial-CV skill of the full model with and without the post-dated layers (FMMP 2022, Williamson Act 2025). Run: python 41_fmmp_vintage_checks.py [cv]"""
 import sys, json, numpy as np, pandas as pd

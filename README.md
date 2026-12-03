@@ -11,7 +11,7 @@ Code, analysis pipeline and the AgriSolar Atlas (interactive map, web API and MC
 
 ![Pipeline: ingest public data, build a 250 m grid, learn two models per state, validate, produce outputs](figures/fig1_pipeline_v2.png)
 
-*Figure 1. The pipeline. The figure is drawn by `pipeline/38_fig1_pipeline.py` and shown, with its code, in `notebooks/01_pipeline_and_data.ipynb`.*
+*Figure 1. Study pipeline.*
 
 ## What is in this repository (start here)
 | Folder | What it is | Who it is for |
@@ -22,7 +22,7 @@ Code, analysis pipeline and the AgriSolar Atlas (interactive map, web API and MC
 | `pipeline/` | The numbered scripts (01 to 44) that do the real work: build the grid, train models, make results. Run in order to reproduce everything from the raw data. | Anyone re-running the study |
 | `agrisolar/` | The web app: interactive map, API and MCP server | Users of the atlas |
 
-**Notebook vs script:** a script (`.py`) does one job and writes files. A notebook (`.ipynb`) shows code, results and figures together on one page, so it reads like a lab report. The notebooks use the scripts' outputs and are rebuilt with `pipeline/build_notebooks.py`.
+**Notebook vs script:** a script (`.py`) does one job and writes files. A notebook (`.ipynb`) shows code, results and figures together on one page, so it reads like a lab report. The notebooks use the scripts' outputs and are .
 
 Pipeline notes: `config.py` reads the data folder from the `FVP_DATA` environment variable (default `C:\Research_Data\FoodVsPower\Data`); scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Script 02 is resumable (re-run until DONE). Scripts 33a (Google Earth Engine, JavaScript) and 33b export and evaluate the AlphaEarth satellite-embedding baseline.
 
