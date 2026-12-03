@@ -1,0 +1,20 @@
+{
+ "CA": {
+  "label_frequency_c": 0.0629,
+  "est_suitable_share_of_unlabeled(mean P)": 0.0138,
+  "est_unlabeled_cells_with_P>0.5": 0.0085,
+  "spy_recall_at_P>0.5": 0.29,
+  "spy_median_P": 0.106,
+  "unlabeled_median_P": 6e-05,
+  "AUC_spies_vs_unlabeled": 0.939
+ },
+ "MI": {
+  "label_frequency_c": 0.0834,
+  "est_suitable_share_of_unlabeled(mean P)": 0.0016,
+  "est_unlabeled_cells_with_P>0.5": 0.0012,
+  "spy_recall_at_P>0.5": 0.213,
+  "spy_median_P": 0.007,
+  "unlabeled_median_P": 0.0,
+  "AUC_spies_vs_unlabeled": 0.936
+ }
+}

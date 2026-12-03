@@ -1,0 +1,90 @@
+{
+ "CA": {
+  "temporal_train2017_20_test2021_23": {
+   "n_pos_train": 1789,
+   "n_pos_test": 3047,
+   "AUC": 0.972,
+   "AP": 0.654,
+   "base_rate": 0.0295
+  },
+  "spatial_cv_by_block_km": {
+   "25": [
+    0.92,
+    0.451
+   ],
+   "50": [
+    0.929,
+    0.351
+   ],
+   "100": [
+    0.91,
+    0.255
+   ]
+  },
+  "crop_blind_spatial_cv(AUC,AP)": [
+   0.922,
+   0.275
+  ],
+  "crop_blind_features": [
+   "ghi_kwh_m2_day",
+   "pvout_kwh_kwp_day",
+   "temp_c",
+   "elev_m",
+   "slope_deg",
+   "d_sub_km",
+   "d_sub115_km",
+   "d_line_km",
+   "d_line230_km",
+   "urban_frac",
+   "d_urban_km",
+   "gap12_frac",
+   "publicfee_frac",
+   "ag_easement_frac",
+   "any_easement_frac"
+  ]
+ },
+ "MI": {
+  "temporal_train2017_20_test2021_23": {
+   "n_pos_train": 66,
+   "n_pos_test": 552,
+   "AUC": 0.665,
+   "AP": 0.076,
+   "base_rate": 0.0109
+  },
+  "spatial_cv_by_block_km": {
+   "25": [
+    0.896,
+    0.417
+   ],
+   "50": [
+    0.912,
+    0.261
+   ],
+   "100": [
+    0.84,
+    0.074
+   ]
+  },
+  "crop_blind_spatial_cv(AUC,AP)": [
+   0.896,
+   0.147
+  ],
+  "crop_blind_features": [
+   "ghi_kwh_m2_day",
+   "pvout_kwh_kwp_day",
+   "temp_c",
+   "elev_m",
+   "slope_deg",
+   "d_sub_km",
+   "d_sub115_km",
+   "d_line_km",
+   "d_line230_km",
+   "urban_frac",
+   "d_urban_km",
+   "gap12_frac",
+   "publicfee_frac",
+   "ag_easement_frac",
+   "any_easement_frac"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "diagnostics": {
+  "n_cropped2016_cells_in_sample": 13815,
+  "cropped2016_with_no_FMMP2022_class_pct": 2.5,
+  "all_cells_with_no_FMMP2022_class_pct": 66.1,
+  "solar_cells": {
+   "n": 660,
+   "FMMP_hq_pct": 22.3,
+   "no_FMMP_class_pct": 35.8,
+   "Williamson_pct": 31.2
+  },
+  "unlabeled_sample": {
+   "n": 13155,
+   "FMMP_hq_pct": 92.0,
+   "no_FMMP_class_pct": 0.9,
+   "Williamson_pct": 66.3
+  }
+ },
+ "spatial_cv_50km": {
+  "full (primary)": {
+   "n_features": 32,
+   "AUC": 0.933,
+   "AP": 0.365
+  }
+ }
+}

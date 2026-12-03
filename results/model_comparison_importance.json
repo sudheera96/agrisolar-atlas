@@ -1,0 +1,58 @@
+{
+ "CA": {
+  "slope/elevation": {
+   "AP_drop": 0.267,
+   "share_pct": 30.0
+  },
+  "grid distance": {
+   "AP_drop": 0.229,
+   "share_pct": 25.8
+  },
+  "solar & climate": {
+   "AP_drop": 0.187,
+   "share_pct": 21.1
+  },
+  "land use (CDL 2016)": {
+   "AP_drop": 0.064,
+   "share_pct": 7.2
+  },
+  "CA farmland (FMMP/Williamson)": {
+   "AP_drop": 0.049,
+   "share_pct": 5.6
+  },
+  "urban": {
+   "AP_drop": 0.048,
+   "share_pct": 5.4
+  },
+  "protected land": {
+   "AP_drop": 0.043,
+   "share_pct": 4.9
+  }
+ },
+ "MI": {
+  "grid distance": {
+   "AP_drop": 0.273,
+   "share_pct": 29.7
+  },
+  "land use (CDL 2016)": {
+   "AP_drop": 0.246,
+   "share_pct": 26.8
+  },
+  "solar & climate": {
+   "AP_drop": 0.194,
+   "share_pct": 21.2
+  },
+  "urban": {
+   "AP_drop": 0.114,
+   "share_pct": 12.5
+  },
+  "slope/elevation": {
+   "AP_drop": 0.09,
+   "share_pct": 9.8
+  },
+  "protected land": {
+   "AP_drop": 0.0,
+   "share_pct": 0.0
+  }
+ }
+}

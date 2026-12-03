@@ -10,7 +10,7 @@ AC = 250 * 250 / 4046.86
 co_all = gpd.read_file(f"zip://{RAW}/boundaries/cb_2024_us_county_500k.zip")
 q = pd.read_csv(RAW / 'queue/LBNL_QueuedUp2026_CA_MI_solar_by_county.csv'); q['fips'] = q.fips.astype(str).str.zfill(5)
 tc = pd.read_csv(OUT / 'rq5_tract_coverage.csv', dtype={'GEOID': str}); tc['fips'] = tc.GEOID.str[:5]
-p2 = pd.read_csv(__import__('os').path.join(__import__('os').environ.get('FVP_P2', 'data/p2'), 'clean/tracts_ca_mi_with_lram.csv'), dtype={'GEOID': str})[['GEOID', 'POP2020']]
+p2 = pd.read_csv(__import__('os').path.expanduser('~/mnt/Noriva/diabetes-food-access/data/clean/tracts_ca_mi_with_lram.csv'), dtype={'GEOID': str})[['GEOID', 'POP2020']]
 tc = tc.merge(p2, on='GEOID', how='left'); tc['POP2020'] = tc.POP2020.fillna(0).clip(lower=1)
 wavg = lambda d, c: float(np.average(d[c], weights=d.POP2020)) if len(d) else None
 out = {}

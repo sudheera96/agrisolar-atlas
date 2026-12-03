@@ -13,8 +13,8 @@ from scipy.stats import spearmanr
 from config import RAW, OUT
 P2 = OUT.parents[2] / 'mnt' if False else None
 import os
-P2DIR = os.environ.get('FVP_P2', 'data/p2')
-
+P2DIR = os.path.expanduser('~/mnt/Noriva/diabetes-food-access/data')
+if not os.path.exists(P2DIR): P2DIR = r'C:\Users\Public'  # placeholder; set FVP_P2 if run elsewhere
 P2DIR = os.environ.get('FVP_P2', P2DIR)
 d = pd.read_csv(os.path.join(P2DIR, 'clean/tracts_ca_mi_with_lram.csv'), dtype={'GEOID': str})
 tr = pd.concat([gpd.read_file(f"zip://{os.path.join(P2DIR, 'raw', f'cb_2020_{s}_tract_500k.zip')}") for s in ('06', '26')]).to_crs(5070)

@@ -1,0 +1,42 @@
+{
+ "CA": {
+  "solar_ok": {
+   "acres": 777224,
+   "GW_at_Bolinger_0.29MWdc_per_acre": 225.4,
+   "GW_at_AFT_6.3ac_per_MW": 123.4
+  },
+  "agrivoltaic_candidate": {
+   "acres": 962631,
+   "GW_at_Bolinger_0.29MWdc_per_acre": 279.2,
+   "GW_at_AFT_6.3ac_per_MW": 152.8
+  },
+  "protect_high_quality_farmland": {
+   "acres": 748823,
+   "GW_at_Bolinger_0.29MWdc_per_acre": 217.2,
+   "GW_at_AFT_6.3ac_per_MW": 118.9
+  },
+  "top5pct_threshold": 0.0303,
+  "excluded_share_of_state": 0.509,
+  "share_of_top5pct_on_high_quality_farmland": 0.301
+ },
+ "MI": {
+  "solar_ok": {
+   "acres": 127862,
+   "GW_at_Bolinger_0.29MWdc_per_acre": 37.1,
+   "GW_at_AFT_6.3ac_per_MW": 20.3
+  },
+  "agrivoltaic_candidate": {
+   "acres": 313145,
+   "GW_at_Bolinger_0.29MWdc_per_acre": 90.8,
+   "GW_at_AFT_6.3ac_per_MW": 49.7
+  },
+  "protect_high_quality_farmland": {
+   "acres": 865410,
+   "GW_at_Bolinger_0.29MWdc_per_acre": 251.0,
+   "GW_at_AFT_6.3ac_per_MW": 137.4
+  },
+  "top5pct_threshold": 0.0003,
+  "excluded_share_of_state": 0.299,
+  "share_of_top5pct_on_high_quality_farmland": 0.662
+ }
+}

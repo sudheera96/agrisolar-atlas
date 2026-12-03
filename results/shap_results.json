@@ -1,0 +1,71 @@
+{
+ "CA": {
+  "top10_share": {
+   "slope_deg": 0.201,
+   "pvout_kwh_kwp_day": 0.108,
+   "d_line_km": 0.088,
+   "d_line230_km": 0.085,
+   "elev_m": 0.078,
+   "temp_c": 0.07,
+   "d_urban_km": 0.067,
+   "ghi_kwh_m2_day": 0.058,
+   "d_sub_km": 0.043,
+   "publicfee_frac": 0.038
+  },
+  "group_share": {
+   "terrain": 0.279,
+   "grid distance": 0.253,
+   "solar and climate": 0.236,
+   "urban": 0.073,
+   "land use (CDL 2016)": 0.06,
+   "farmland layers (FMMP, Williamson)": 0.054,
+   "protection": 0.045
+  },
+  "direction_spearman_value_vs_shap_top10": {
+   "slope_deg": -0.84,
+   "pvout_kwh_kwp_day": 0.71,
+   "d_line_km": -0.88,
+   "d_line230_km": -0.82,
+   "elev_m": -0.81,
+   "temp_c": -0.49,
+   "d_urban_km": -0.49,
+   "ghi_kwh_m2_day": 0.67,
+   "d_sub_km": -0.87,
+   "publicfee_frac": -0.85
+  }
+ },
+ "MI": {
+  "top10_share": {
+   "d_sub_km": 0.099,
+   "d_urban_km": 0.092,
+   "elev_m": 0.077,
+   "pvout_kwh_kwp_day": 0.076,
+   "ghi_kwh_m2_day": 0.066,
+   "cdl16_annual_crop": 0.064,
+   "cdl16_forest": 0.062,
+   "cdl16_developed": 0.059,
+   "d_sub115_km": 0.055,
+   "d_line230_km": 0.054
+  },
+  "group_share": {
+   "land use (CDL 2016)": 0.306,
+   "grid distance": 0.261,
+   "solar and climate": 0.181,
+   "terrain": 0.131,
+   "urban": 0.099,
+   "protection": 0.022
+  },
+  "direction_spearman_value_vs_shap_top10": {
+   "d_sub_km": -0.82,
+   "d_urban_km": -0.8,
+   "elev_m": NaN,
+   "pvout_kwh_kwp_day": -0.4,
+   "ghi_kwh_m2_day": -0.02,
+   "cdl16_annual_crop": 0.75,
+   "cdl16_forest": -0.89,
+   "cdl16_developed": -0.84,
+   "d_sub115_km": -0.13,
+   "d_line230_km": 0.12
+  }
+ }
+}

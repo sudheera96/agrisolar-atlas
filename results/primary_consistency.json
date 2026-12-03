@@ -1,0 +1,38 @@
+{
+ "CA": {
+  "random_cv": [
+   0.999,
+   0.977
+  ],
+  "spatial_cv": [
+   0.935,
+   0.306
+  ],
+  "spatial_cv_no_grid": [
+   0.92,
+   0.264
+  ],
+  "spatial_cv_no_project_substations": [
+   0.93,
+   0.346
+  ]
+ },
+ "MI": {
+  "random_cv": [
+   0.997,
+   0.931
+  ],
+  "spatial_cv": [
+   0.91,
+   0.257
+  ],
+  "spatial_cv_no_grid": [
+   0.839,
+   0.132
+  ],
+  "spatial_cv_no_project_substations": [
+   0.907,
+   0.25
+  ]
+ }
+}

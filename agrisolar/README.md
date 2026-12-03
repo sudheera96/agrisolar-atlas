@@ -55,4 +55,4 @@ Rerun pipeline scripts `31_atlas_layers.py CA|MI` and `32_api_data.py`, then cop
 
 ## Caveats
 
-Screening information, not site decisions (spatial cross-validation average precision 0.365 in California, 0.257 in Michigan). Development pressure measures resemblance to past siting. A 1 km square shows the highest class inside it, so square counts overstate class area. Michigan farmland quality comes from the NRCS soil survey (gNATSGO), not a state farmland map.
+Screening information, not site decisions (spatial cross-validation average precision 0.306 in California, 0.257 in Michigan). Development pressure measures resemblance to past siting. A 1 km square shows the highest class inside it, so square counts overstate class area. Michigan farmland quality comes from the NRCS soil survey (gNATSGO), not a state farmland map.

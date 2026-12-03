@@ -1,0 +1,20 @@
+{
+ "SGMA_high_medium": {
+  "state_land": 0.172,
+  "cropland_cells(crop>=0.5)": 0.951,
+  "fallow_cells(fallow>=0.5)": 0.851,
+  "solar_2017plus": 0.334,
+  "class_solar_ok": 0.125,
+  "class_agrivoltaic": 0.599,
+  "class_protect": 0.759
+ },
+ "critically_overdrafted": {
+  "state_land": 0.087,
+  "cropland_cells(crop>=0.5)": 0.594,
+  "fallow_cells(fallow>=0.5)": 0.552,
+  "solar_2017plus": 0.314,
+  "class_solar_ok": 0.1,
+  "class_agrivoltaic": 0.456,
+  "class_protect": 0.707
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "MI": {
+  "n_cells": 50618,
+  "missing_embeddings": 0,
+  "n_pos": 618,
+  "base_rate": 0.0122,
+  "n_embedding_bands": 64,
+  "n_our_features": 25,
+  "rf_embeddings": {
+   "AUC": 0.917,
+   "AP": 0.124
+  },
+  "lgbm_embeddings": {
+   "AUC": 0.907,
+   "AP": 0.16
+  },
+  "lgbm_our_features": {
+   "AUC": 0.906,
+   "AP": 0.434
+  },
+  "lgbm_both": {
+   "AUC": 0.953,
+   "AP": 0.423
+  }
+ },
+ "CA": {
+  "n_cells": 64836,
+  "missing_embeddings": 0,
+  "n_pos": 4836,
+  "base_rate": 0.0746,
+  "n_embedding_bands": 64,
+  "n_our_features": 32,
+  "rf_embeddings": {
+   "AUC": 0.928,
+   "AP": 0.586
+  },
+  "lgbm_embeddings": {
+   "AUC": 0.927,
+   "AP": 0.603
+  },
+  "lgbm_our_features": {
+   "AUC": 0.923,
+   "AP": 0.537
+  },
+  "lgbm_both": {
+   "AUC": 0.944,
+   "AP": 0.656
+  }
+ }
+}

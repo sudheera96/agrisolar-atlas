@@ -3,20 +3,20 @@
   "name": "California",
   "farmland_share_under_2017_2023_solar": "48.6% (95% CI 25.5-75.3), mainly fallow land, rangeland and shrubland",
   "top5_on_high_quality_farmland": {
-   "background": "17.5%",
-   "physical_opportunity_cropblind_model": "40.5%",
-   "observed_siting_full_model": "24.5% (16.6-32.3)"
+   "background": "17.8%",
+   "physical_opportunity_cropblind_model": "42.0%",
+   "observed_siting_full_model": "30.1% (21.0-39.3)"
   },
   "classes_top5_acres": {
-   "at_risk": 610000,
-   "savable": 927000,
-   "safe": 952000
+   "at_risk": 749000,
+   "savable": 963000,
+   "safe": 777000
   },
   "agrivoltaic_fit": {
-   "at_risk_farmland_shade_benefit_produce": "20.9% (117,209 acres)",
-   "at_risk_farmland_shade_sensitive": "8.5%",
-   "savable_farmland_forage_grazing": "50.6%",
-   "at_risk_farmland_in_critically_overdrafted_basins": "80.7%"
+   "at_risk_farmland_shade_benefit_produce": "19.2% (131,272 acres)",
+   "at_risk_farmland_shade_sensitive": "6.7%",
+   "savable_farmland_forage_grazing": "51.8%",
+   "at_risk_farmland_in_critically_overdrafted_basins": "71.6%"
   },
   "queue_through_2025": {
    "requests": 1302,
@@ -25,15 +25,15 @@
    "operational_GW": 14.4
   },
   "model_skill_spatial_cv": {
-   "AUC": 0.933,
-   "average_precision": 0.365,
+   "AUC": 0.935,
+   "average_precision": 0.306,
    "base_rate": 0.024
   },
   "data_gaps": [
    "No machine-readable local solar rules for about 73% of residents (county-level 2025 LLM-collected data cover 14 of 58 counties)",
    "Substation locations restricted since spring 2023"
   ],
-  "farmland_quality_source": "California FMMP 2022 (Prime, Statewide, Unique)"
+  "farmland_quality_source": "California FMMP 2016 (Prime, Statewide, Unique); the 2022 map post-dates the solar and was not used"
  },
  "MI": {
   "name": "Michigan",

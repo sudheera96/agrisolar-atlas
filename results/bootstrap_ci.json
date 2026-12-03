@@ -1,0 +1,66 @@
+{
+ "CA": {
+  "R1_farmland_share_under_new_solar[est,lo,hi]": [
+   0.486,
+   0.255,
+   0.753
+  ],
+  "R1_annual_crop_share": [
+   0.125,
+   0.045,
+   0.233
+  ],
+  "R7_new_solar_in_DAC": [
+   0.778,
+   0.569,
+   0.931
+  ],
+  "R3_spatialCV_AUC": [
+   0.929,
+   0.893,
+   0.967
+  ],
+  "R3_spatialCV_AP": [
+   0.351,
+   0.204,
+   0.493
+  ],
+  "R6_top5pct_on_HQ_farmland": [
+   0.301,
+   0.21,
+   0.393
+  ]
+ },
+ "MI": {
+  "R1_farmland_share_under_new_solar[est,lo,hi]": [
+   0.903,
+   0.882,
+   0.92
+  ],
+  "R1_annual_crop_share": [
+   0.852,
+   0.785,
+   0.882
+  ],
+  "R7_new_solar_in_DAC": [
+   0.091,
+   0.024,
+   0.176
+  ],
+  "R3_spatialCV_AUC": [
+   0.912,
+   0.824,
+   0.957
+  ],
+  "R3_spatialCV_AP": [
+   0.261,
+   0.143,
+   0.374
+  ],
+  "R6_top5pct_on_HQ_farmland": [
+   0.662,
+   0.592,
+   0.717
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "CA": {
+  "primary": {
+   "baseline": 0.178,
+   "suitability_raw_top5": 0.301,
+   "suitability_cropblind_top5": 0.42
+  },
+  "soil": {
+   "baseline": 0.277,
+   "suitability_raw_top5": 0.691,
+   "suitability_cropblind_top5": 0.733
+  }
+ },
+ "MI": {
+  "primary": {
+   "baseline": 0.247,
+   "suitability_raw_top5": 0.662,
+   "suitability_cropblind_top5": 0.489
+  },
+  "soil": {
+   "baseline": 0.357,
+   "suitability_raw_top5": 0.716,
+   "suitability_cropblind_top5": 0.663
+  },
+  "crop_proxy": {
+   "baseline": 0.246,
+   "suitability_raw_top5": 0.735,
+   "suitability_cropblind_top5": 0.465
+  }
+ }
+}

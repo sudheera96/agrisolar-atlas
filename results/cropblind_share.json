@@ -1,0 +1,32 @@
+{
+ "CA": {
+  "suitability_raw": {
+   "top2.5%": 0.249,
+   "top5%": 0.301,
+   "top10%": 0.35,
+   "top20%": 0.379
+  },
+  "suitability_cropblind": {
+   "top2.5%": 0.376,
+   "top5%": 0.42,
+   "top10%": 0.449,
+   "top20%": 0.446
+  },
+  "baseline_nonexcluded": 0.178
+ },
+ "MI": {
+  "suitability_raw": {
+   "top2.5%": 0.721,
+   "top5%": 0.662,
+   "top10%": 0.576,
+   "top20%": 0.465
+  },
+  "suitability_cropblind": {
+   "top2.5%": 0.512,
+   "top5%": 0.489,
+   "top10%": 0.442,
+   "top20%": 0.38
+  },
+  "baseline_nonexcluded": 0.247
+ }
+}

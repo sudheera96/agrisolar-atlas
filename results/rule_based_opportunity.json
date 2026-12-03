@@ -1,0 +1,22 @@
+{
+ "CA": {
+  "n_cells_after_exclusions": 99622,
+  "background_hq_pct": 17.7,
+  "rule_top5_hq_pct": 18.4,
+  "rule_top5_ci_pct": [
+   9.5,
+   28.2
+  ],
+  "ratio_to_background": 1.04
+ },
+ "MI": {
+  "n_cells_after_exclusions": 76100,
+  "background_hq_pct": 24.7,
+  "rule_top5_hq_pct": 62.3,
+  "rule_top5_ci_pct": [
+   52.9,
+   71.1
+  ],
+  "ratio_to_background": 2.53
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "CA": {
+  "n_pos": 4836,
+  "n_unl": 200000,
+  "prevalence_AP_baseline": 0.0236,
+  "full": {
+   "random_cv(AUC,AP)": [
+    0.999,
+    0.978
+   ],
+   "spatial_cv(AUC,AP)": [
+    0.936,
+    0.307
+   ]
+  },
+  "common": {
+   "random_cv(AUC,AP)": [
+    0.999,
+    0.976
+   ],
+   "spatial_cv(AUC,AP)": [
+    0.927,
+    0.304
+   ]
+  },
+  "coords_only": {
+   "random_cv(AUC,AP)": [
+    0.996,
+    0.915
+   ],
+   "spatial_cv(AUC,AP)": [
+    0.84,
+    0.182
+   ]
+  },
+  "top_features_gain_pct": {
+   "slope_deg": 35.9,
+   "pvout_kwh_kwp_day": 10.0,
+   "d_line_km": 9.9,
+   "ghi_kwh_m2_day": 7.1,
+   "temp_c": 7.0,
+   "d_line230_km": 5.0,
+   "d_sub115_km": 4.4,
+   "elev_m": 4.0,
+   "d_sub_km": 3.2,
+   "d_urban_km": 2.5
+  }
+ },
+ "MI": {
+  "n_pos": 618,
+  "n_unl": 100000,
+  "prevalence_AP_baseline": 0.0061,
+  "full": {
+   "random_cv(AUC,AP)": [
+    0.998,
+    0.941
+   ],
+   "spatial_cv(AUC,AP)": [
+    0.934,
+    0.308
+   ]
+  },
+  "common": {
+   "random_cv(AUC,AP)": [
+    0.997,
+    0.931
+   ],
+   "spatial_cv(AUC,AP)": [
+    0.91,
+    0.257
+   ]
+  },
+  "coords_only": {
+   "random_cv(AUC,AP)": [
+    0.994,
+    0.863
+   ],
+   "spatial_cv(AUC,AP)": [
+    0.756,
+    0.21
+   ]
+  },
+  "top_features_gain_pct": {
+   "cdl16_annual_crop": 44.4,
+   "d_sub_km": 13.6,
+   "ghi_kwh_m2_day": 6.0,
+   "d_urban_km": 4.6,
+   "elev_m": 4.0,
+   "d_line_km": 3.9,
+   "temp_c": 3.6,
+   "d_sub115_km": 3.3,
+   "pvout_kwh_kwp_day": 3.3,
+   "d_line230_km": 3.0
+  }
+ },
+ "transfer_CA_to_MI(AUC,AP)": [
+  0.799,
+  0.023
+ ],
+ "transfer_MI_to_CA(AUC,AP)": [
+  0.769,
+  0.087
+ ],
+ "common_features": [
+  "cdl16_annual_crop",
+  "cdl16_perennial_crop",
+  "cdl16_fallow_idle",
+  "cdl16_hay_pasture",
+  "cdl16_grass_shrub",
+  "cdl16_forest",
+  "cdl16_developed",
+  "cdl16_water_wetland",
+  "cdl16_barren",
+  "cdl16_other",
+  "ghi_kwh_m2_day",
+  "pvout_kwh_kwp_day",
+  "temp_c",
+  "elev_m",
+  "slope_deg",
+  "d_sub_km",
+  "d_sub115_km",
+  "d_line_km",
+  "d_line230_km",
+  "urban_frac",
+  "d_urban_km",
+  "gap12_frac",
+  "publicfee_frac",
+  "ag_easement_frac",
+  "any_easement_frac"
+ ]
+}

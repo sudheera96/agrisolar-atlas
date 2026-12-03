@@ -1,0 +1,10 @@
+{
+ "lgbm_our_features": {
+  "AUC": 0.929,
+  "AP": 0.538
+ },
+ "lgbm_both": {
+  "AUC": 0.942,
+  "AP": 0.639
+ }
+}

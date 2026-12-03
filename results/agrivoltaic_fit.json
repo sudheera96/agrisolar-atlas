@@ -1,0 +1,198 @@
+{
+ "MI": {
+  "rest_of_state": {
+   "non_ag": 25864073,
+   "shade_benefit_produce": 168063,
+   "shade_tolerant_crops": 764100,
+   "forage_grazing": 3588361,
+   "shade_sensitive_crops": 4309153,
+   "habitat_only": 362409,
+   "other_ag": 27574,
+   "shrub_rangeland": 790681,
+   "ag_acres": 10010341,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.017,
+    "shade_tolerant_crops": 0.076,
+    "forage_grazing": 0.358,
+    "shade_sensitive_crops": 0.43,
+    "habitat_only": 0.036,
+    "other_ag": 0.003,
+    "shrub_rangeland": 0.079
+   }
+  },
+  "solar_compatible": {
+   "non_ag": 95114,
+   "shade_benefit_produce": 236,
+   "shade_tolerant_crops": 427,
+   "forage_grazing": 15633,
+   "shade_sensitive_crops": 3853,
+   "habitat_only": 4522,
+   "other_ag": 78,
+   "shrub_rangeland": 3702,
+   "ag_acres": 28451,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.008,
+    "shade_tolerant_crops": 0.015,
+    "forage_grazing": 0.549,
+    "shade_sensitive_crops": 0.135,
+    "habitat_only": 0.159,
+    "other_ag": 0.003,
+    "shrub_rangeland": 0.13
+   }
+  },
+  "agrivoltaic_candidate": {
+   "non_ag": 66828,
+   "shade_benefit_produce": 7203,
+   "shade_tolerant_crops": 15645,
+   "forage_grazing": 75892,
+   "shade_sensitive_crops": 134122,
+   "habitat_only": 9114,
+   "other_ag": 1807,
+   "shrub_rangeland": 2094,
+   "ag_acres": 245876,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.029,
+    "shade_tolerant_crops": 0.064,
+    "forage_grazing": 0.309,
+    "shade_sensitive_crops": 0.545,
+    "habitat_only": 0.037,
+    "other_ag": 0.007,
+    "shrub_rangeland": 0.009
+   }
+  },
+  "protect": {
+   "non_ag": 88363,
+   "shade_benefit_produce": 11963,
+   "shade_tolerant_crops": 65206,
+   "forage_grazing": 113553,
+   "shade_sensitive_crops": 568297,
+   "habitat_only": 13956,
+   "other_ag": 1381,
+   "shrub_rangeland": 1259,
+   "ag_acres": 775616,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.015,
+    "shade_tolerant_crops": 0.084,
+    "forage_grazing": 0.146,
+    "shade_sensitive_crops": 0.733,
+    "habitat_only": 0.018,
+    "other_ag": 0.002,
+    "shrub_rangeland": 0.002
+   }
+  }
+ },
+ "CA": {
+  "rest_of_state": {
+   "non_ag": 28765667,
+   "shade_benefit_produce": 2384821,
+   "shade_tolerant_crops": 744193,
+   "forage_grazing": 14969901,
+   "shade_sensitive_crops": 574703,
+   "habitat_only": 5428892,
+   "other_ag": 3124682,
+   "shrub_rangeland": 42733557,
+   "ag_acres": 69960749,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.034,
+    "shade_tolerant_crops": 0.011,
+    "forage_grazing": 0.214,
+    "shade_sensitive_crops": 0.008,
+    "habitat_only": 0.078,
+    "other_ag": 0.045,
+    "shrub_rangeland": 0.611
+   }
+  },
+  "solar_compatible": {
+   "non_ag": 82814,
+   "shade_benefit_produce": 4184,
+   "shade_tolerant_crops": 433,
+   "forage_grazing": 11418,
+   "shade_sensitive_crops": 36,
+   "habitat_only": 131541,
+   "other_ag": 1424,
+   "shrub_rangeland": 544304,
+   "ag_acres": 693340,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.006,
+    "shade_tolerant_crops": 0.001,
+    "forage_grazing": 0.016,
+    "shade_sensitive_crops": 0.0,
+    "habitat_only": 0.19,
+    "other_ag": 0.002,
+    "shrub_rangeland": 0.785
+   }
+  },
+  "agrivoltaic_candidate": {
+   "non_ag": 137481,
+   "shade_benefit_produce": 30120,
+   "shade_tolerant_crops": 51612,
+   "forage_grazing": 427458,
+   "shade_sensitive_crops": 3555,
+   "habitat_only": 98389,
+   "other_ag": 27310,
+   "shrub_rangeland": 186422,
+   "ag_acres": 824865,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.037,
+    "shade_tolerant_crops": 0.063,
+    "forage_grazing": 0.518,
+    "shade_sensitive_crops": 0.004,
+    "habitat_only": 0.119,
+    "other_ag": 0.033,
+    "shrub_rangeland": 0.226
+   }
+  },
+  "protect": {
+   "non_ag": 64738,
+   "shade_benefit_produce": 131272,
+   "shade_tolerant_crops": 104049,
+   "forage_grazing": 140291,
+   "shade_sensitive_crops": 45552,
+   "habitat_only": 72953,
+   "other_ag": 172947,
+   "shrub_rangeland": 16559,
+   "ag_acres": 683622,
+   "share_of_ag": {
+    "shade_benefit_produce": 0.192,
+    "shade_tolerant_crops": 0.152,
+    "forage_grazing": 0.205,
+    "shade_sensitive_crops": 0.067,
+    "habitat_only": 0.107,
+    "other_ag": 0.253,
+    "shrub_rangeland": 0.024
+   }
+  },
+  "in_critically_overdrafted_basins": {
+   "solar_compatible": {
+    "ag_acres": 60497,
+    "shade_benefit_produce": 510,
+    "shade_tolerant_crops": 131,
+    "forage_grazing": 3290,
+    "shade_sensitive_crops": 10,
+    "habitat_only": 1256,
+    "other_ag": 683,
+    "shrub_rangeland": 54617
+   },
+   "agrivoltaic_candidate": {
+    "ag_acres": 360826,
+    "shade_benefit_produce": 20354,
+    "shade_tolerant_crops": 39115,
+    "forage_grazing": 222202,
+    "shade_sensitive_crops": 2723,
+    "habitat_only": 51593,
+    "other_ag": 23514,
+    "shrub_rangeland": 1327
+   },
+   "protect": {
+    "ag_acres": 489413,
+    "shade_benefit_produce": 102581,
+    "shade_tolerant_crops": 63377,
+    "forage_grazing": 50356,
+    "shade_sensitive_crops": 42139,
+    "habitat_only": 60252,
+    "other_ag": 169365,
+    "shrub_rangeland": 1342
+   }
+  }
+ }
+}
