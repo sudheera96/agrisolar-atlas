@@ -1,6 +1,6 @@
 # AgriSolar Atlas: question-answering demo (tool calls and real outputs)
 
-Each question below is what a user types to Claude with the AgriSolar MCP server connected. Claude picks the tool and arguments; the output is what the tool returns from our data (run 2026-11-25). Claude then writes the answer in plain language from these numbers.
+Each question below is what a user types to Claude with the AgriSolar MCP server connected. Claude picks the tool and arguments; the output is what the tool returns from our data (run 2026-12-03). Claude then writes the answer in plain language from these numbers.
 
 ## 1. Where in south-central Michigan could a 50 MW project avoid high-quality farmland? (Battle Creek area)
 
@@ -15,8 +15,8 @@ Tool: `find_land` with `{"lat": 42.32, "lon": -85.18, "radius_km": 40, "land_cla
   "land_class": "safe",
   "crop_group": null
  },
- "squares_found": 95,
- "approx_area_note": "95 one-km squares contain this class (about 23,465 acres of squares; the class may cover only part of each square).",
+ "squares_found": 92,
+ "approx_area_note": "92 one-km squares contain this class (about 22,724 acres of squares; the class may cover only part of each square).",
  "nearest": [
   {
    "state": "MI",
@@ -36,21 +36,6 @@ Tool: `find_land` with `{"lat": 42.32, "lon": -85.18, "radius_km": 40, "land_cla
   {
    "state": "MI",
    "cell_center": {
-    "lat": 42.3013,
-    "lon": -85.1538
-   },
-   "county": "Calhoun",
-   "county_fips": "26025",
-   "class": "safe",
-   "main_farmland_crop_group": "little farmland",
-   "development_pressure_percentile": 97,
-   "physical_opportunity_percentile": 97,
-   "critically_overdrafted_basin": null,
-   "distance_km": 3.0
-  },
-  {
-   "state": "MI",
-   "cell_center": {
     "lat": 42.3091,
     "lon": -85.1403
    },
@@ -62,6 +47,21 @@ Tool: `find_land` with `{"lat": 42.32, "lon": -85.18, "radius_km": 40, "land_cla
    "physical_opportunity_percentile": 98,
    "critically_overdrafted_basin": null,
    "distance_km": 3.5
+  },
+  {
+   "state": "MI",
+   "cell_center": {
+    "lat": 42.2924,
+    "lon": -85.1552
+   },
+   "county": "Calhoun",
+   "county_fips": "26025",
+   "class": "safe",
+   "main_farmland_crop_group": "little farmland",
+   "development_pressure_percentile": 97,
+   "physical_opportunity_percentile": 98,
+   "critically_overdrafted_basin": null,
+   "distance_km": 3.7
   }
  ]
 }
@@ -81,36 +81,36 @@ Tool: `rank_counties` with `{"state": "MI", "by": "queue_active_mw", "n": 5}`
    "county": "Calhoun",
    "fips": "26025",
    "queue_active_mw": 1778,
-   "at_risk_acres": 75830,
-   "savable_acres": 16155
+   "at_risk_acres": 65267,
+   "savable_acres": 27058
   },
   {
    "county": "Sanilac",
    "fips": "26151",
    "queue_active_mw": 1598,
-   "at_risk_acres": 3104,
-   "savable_acres": 355
+   "at_risk_acres": 3073,
+   "savable_acres": 402
   },
   {
    "county": "Van Buren",
    "fips": "26159",
    "queue_active_mw": 1033,
-   "at_risk_acres": 5575,
-   "savable_acres": 1004
+   "at_risk_acres": 2749,
+   "savable_acres": 3830
   },
   {
    "county": "Saginaw",
    "fips": "26145",
    "queue_active_mw": 995,
-   "at_risk_acres": 44741,
-   "savable_acres": 927
+   "at_risk_acres": 43707,
+   "savable_acres": 2023
   },
   {
    "county": "Lenawee",
    "fips": "26091",
    "queue_active_mw": 970,
-   "at_risk_acres": 28772,
-   "savable_acres": 9189
+   "at_risk_acres": 31460,
+   "savable_acres": 6749
   }
  ],
  "notes": "Acres are 250 m grid cells x 15.4 acres. solar_built_2017_2023_acres counts cells at least 50% covered by arrays built 2017-2023. Pressure percentiles are county means over non-excluded land. Queue = LBNL Queued Up, solar and solar-hybrid requests through 2025. Data-coverage score (0-1) and adult diabetes prevalence (CDC PLACES 2025) are population-weighted over census tracts."
@@ -156,53 +156,53 @@ Tool: `find_land` with `{"lat": 37.3, "lon": -120.48, "radius_km": 30, "land_cla
   "land_class": "at_risk",
   "crop_group": "produce"
  },
- "squares_found": 18,
- "approx_area_note": "18 one-km squares contain this class (about 4,446 acres of squares; the class may cover only part of each square).",
+ "squares_found": 7,
+ "approx_area_note": "7 one-km squares contain this class (about 1,729 acres of squares; the class may cover only part of each square).",
  "nearest": [
   {
    "state": "CA",
    "cell_center": {
-    "lat": 37.3608,
-    "lon": -120.5232
+    "lat": 37.1985,
+    "lon": -120.2805
+   },
+   "county": "Merced",
+   "county_fips": "06047",
+   "class": "at risk",
+   "main_farmland_crop_group": "shade-benefit produce (berries, fruit, tomatoes, peppers)",
+   "development_pressure_percentile": 98,
+   "physical_opportunity_percentile": 96,
+   "critically_overdrafted_basin": true,
+   "distance_km": 20.9
+  },
+  {
+   "state": "CA",
+   "cell_center": {
+    "lat": 37.1876,
+    "lon": -120.2887
+   },
+   "county": "Merced",
+   "county_fips": "06047",
+   "class": "at risk",
+   "main_farmland_crop_group": "shade-benefit produce (berries, fruit, tomatoes, peppers)",
+   "development_pressure_percentile": 98,
+   "physical_opportunity_percentile": 97,
+   "critically_overdrafted_basin": true,
+   "distance_km": 21.0
+  },
+  {
+   "state": "CA",
+   "cell_center": {
+    "lat": 37.1899,
+    "lon": -120.2777
    },
    "county": "Merced",
    "county_fips": "06047",
    "class": "at risk",
    "main_farmland_crop_group": "shade-benefit produce (berries, fruit, tomatoes, peppers)",
    "development_pressure_percentile": 97,
-   "physical_opportunity_percentile": 93,
+   "physical_opportunity_percentile": 98,
    "critically_overdrafted_basin": true,
-   "distance_km": 7.8
-  },
-  {
-   "state": "CA",
-   "cell_center": {
-    "lat": 37.1913,
-    "lon": -120.3604
-   },
-   "county": "Merced",
-   "county_fips": "06047",
-   "class": "at risk",
-   "main_farmland_crop_group": "shade-benefit produce (berries, fruit, tomatoes, peppers)",
-   "development_pressure_percentile": 98,
-   "physical_opportunity_percentile": 90,
-   "critically_overdrafted_basin": true,
-   "distance_km": 16.1
-  },
-  {
-   "state": "CA",
-   "cell_center": {
-    "lat": 37.155,
-    "lon": -120.5363
-   },
-   "county": "Merced",
-   "county_fips": "06047",
-   "class": "at risk",
-   "main_farmland_crop_group": "shade-benefit produce (berries, fruit, tomatoes, peppers)",
-   "development_pressure_percentile": 98,
-   "physical_opportunity_percentile": 94,
-   "critically_overdrafted_basin": true,
-   "distance_km": 17.0
+   "distance_km": 21.6
   }
  ]
 }
@@ -218,9 +218,9 @@ Tool: `county_summary` with `{"name": "Calhoun", "state": "MI"}`
  "fips": "26025",
  "county": "Calhoun",
  "land_acres": 459755,
- "at_risk_acres": 75830,
- "savable_acres": 16155,
- "safe_acres": 12927,
+ "at_risk_acres": 65267,
+ "savable_acres": 27058,
+ "safe_acres": 12587,
  "solar_built_2017_2023_acres": 2672,
  "mean_pressure_pct": 75.2,
  "mean_physical_pct": 76.9,
