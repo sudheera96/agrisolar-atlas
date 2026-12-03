@@ -1,50 +1,99 @@
-# AgriSolar Atlas v1.0 — code and data tools
+# AgriSolar Atlas
+MIT license
 
-Code, analysis pipeline and the AgriSolar Atlas (interactive map, web API and MCP server for AI assistants) for the study:
+**Solar Development on High-Quality Farmland and Agrivoltaic Potential in California and Michigan Using Machine Learning**
 
-> Chitipolu, S. S. (2026). *Solar Development on High-Quality Farmland and Agrivoltaic Potential in California and Michigan Using Machine Learning*. University of the Cumberlands.
+Code, results and web atlas for the study:
 
-- **Live atlas:** https://agrisolar-atlas.vercel.app (map at `/`, API docs at `/docs`, MCP endpoint at `/mcp`)
-- **Archive DOI:** https://doi.org/10.5281/zenodo.24756067 (Zenodo)
+> Chitipolu SS. Solar Development on High-Quality Farmland and Agrivoltaic Potential in California and Michigan Using Machine Learning. University of the Cumberlands, 2026. Manuscript under review; preprint link to be added.
 
-## How the analysis works
+Author: Sri Sudheera Chitipolu, PhD student in Information Technology (Artificial Intelligence specialty), School of Computer and Information Sciences, University of the Cumberlands, Williamsburg, Kentucky, USA · ORCID 0009-0006-9665-6195
 
-![Pipeline: ingest public data, build a 250 m grid, learn two models per state, validate, produce outputs](figures/fig1_pipeline_v2.png)
+Code and data archive (Zenodo): doi:10.5281/zenodo.24756067 · Live atlas: https://agrisolar-atlas.vercel.app (map at `/`, API documentation at `/docs`, MCP endpoint at `/mcp`)
+
+![Study pipeline: ingest public data, build a 250 m grid, learn two models per state, validate, produce outputs](figures/fig1_pipeline_v2.png)
 
 *Figure 1. Study pipeline.*
 
-## What is in this repository (start here)
-| Folder | What it is | Who it is for |
-|---|---|---|
-| `notebooks/` | **Start here.** Six executed notebooks: each shows the code and, right below it, the table or figure it produced. Open them on GitHub; nothing needs to be run. | Readers and reviewers |
-| `figures/` | The paper's figures as image files | Anyone |
-| `results/` | The result numbers (JSON) that the notebooks and figures read | Anyone checking a number |
-| `pipeline/` | The numbered scripts (01 to 44) that do the real work: build the grid, train models, make results. Run in order to reproduce everything from the raw data. | Anyone re-running the study |
-| `agrisolar/` | The web app: interactive map, API and MCP server | Users of the atlas |
+## What is in this repository
+| Folder or file | Contents |
+|---|---|
+| `notebooks/01_pipeline_and_data.ipynb` | The grid, the solar labels and the training tables (data facts behind Figure 1) |
+| `notebooks/02_validation_and_skill.ipynb` | Random vs spatial cross-validation, temporal test, block sizes, bootstrap intervals, Figure 6 |
+| `notebooks/03_opportunity_vs_siting.ipynb` | Physical opportunity vs observed siting; decision classes (at risk, savable, safe); agrivoltaic fit; Figures 3–5 |
+| `notebooks/04_fmmp_vintage_check.ipynb` | Check of the California farmland map date: FMMP 2022 vs FMMP 2016, and a model-free rule |
+| `notebooks/05_transfer_and_explanations.ipynb` | California model applied to Michigan with area of applicability; SHAP explanations; Figures 7–8 |
+| `notebooks/06_atlas_layers.ipynb` | The 1 km layers and county summaries that the web atlas serves |
+| `figures/` | Figures 1 and 3–8 as used in the paper |
+| `results/` | The result files (JSON) that the notebooks read: model skill, farmland shares, classes, SHAP, embeddings, deep models, the farmland-map check |
+| `pipeline/` | Numbered Python scripts (01–44) that build the grid, train the models and write the results, plus `config.py` and `fvp_util.py` |
+| `agrisolar/` | The web atlas: `public/` (map), `api/` (web API and MCP server), `data/` (1 km layers and county summaries), `app.py`, `vercel.json`, `requirements.txt` and `DEMO_QUESTIONS.md` |
 
-**Notebook vs script:** a script (`.py`) does one job and writes files. A notebook (`.ipynb`) shows code, results and figures together on one page, so it reads like a lab report. The notebooks use the scripts' outputs and are .
+The notebooks are saved **with their outputs**, so every table and figure can be read on GitHub without running anything.
 
-Pipeline notes: `config.py` reads the data folder from the `FVP_DATA` environment variable (default `C:\Research_Data\FoodVsPower\Data`); scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Script 02 is resumable (re-run until DONE). Scripts 33a (Google Earth Engine, JavaScript) and 33b export and evaluate the AlphaEarth satellite-embedding baseline.
-
-## Farmland map date
-California's farmland layer is the 2016 FMMP map. The 2022 map was drawn after most of the solar was built and inflated California accuracy (AP 0.369 vs 0.306); notebook 04 shows the comparison.
-
-## Data
-All inputs are public or available on request; the paper's Table 1 lists each source, version and access date. Raw data (~21 GB) are not redistributed. Model labels are USPVDB solar sites built 2017–2025.
-
-## Run
 ```
-pip install numpy pandas geopandas rasterio scipy scikit-learn lightgbm shap pyarrow torch fastapi matplotlib
-export FVP_DATA=/path/to/Data
-python pipeline/01_grid_and_labels.py   # then the remaining scripts in numeric order
+agrisolar-atlas/
+├── README.md
+├── LICENSE
+├── notebooks/    6 executed notebooks
+├── figures/      paper figures (PNG)
+├── results/      result files (JSON)
+├── pipeline/     scripts 01-44, config.py, fvp_util.py
+└── agrisolar/    web atlas (public/, api/, data/)
 ```
-Results are written to `Data/processed/` (JSON and GeoTIFF). Run the atlas locally with `uvicorn api.index:app` inside `agrisolar/`.
 
-## Caveats
-Screening information, not site decisions (spatial cross-validation average precision 0.306 in California and 0.257 in Michigan). Development pressure measures resemblance to past siting, not physical suitability.
+Pipeline scripts by number: 01–03e grid, labels, land use and covariates; 04 training table; 05–06 baseline models, leakage and applicability checks; 07–08 maps and decision classes; 09–21 robustness checks, queue and equity overlays, bootstrap intervals; 22–30b learner comparison, label thresholds, crops, agrivoltaic fit, tract coverage, SHAP, deep models; 31–32 atlas and API data; 33–34 satellite-embedding baseline and soil farmland class; 35–37 farmland-definition and multi-year land-use checks; 39–40 figures; 41–44 farmland-map date check, 2016 farmland layer, model-free rule, embedding check. Figure 1 is a drawn diagram, not generated by a script.
 
-## AI use
-Analysis code was written with the assistance of Claude (Anthropic); every output was checked by the author.
+## How to reproduce
+```
+conda create -n agrisolar --override-channels -c conda-forge python=3.10 pandas numpy scipy scikit-learn lightgbm shap geopandas rasterio pyarrow matplotlib jupyterlab
+conda activate agrisolar
+pip install torch          # only for script 30b (neural networks)
+```
+1. Download the public source files listed in the paper's Table 1 (USPVDB, USDA Cropland Data Layer 2014–2016, 2020, 2025, Global Solar Atlas, USGS elevation, HIFLD archive, PAD-US, gNATSGO, California FMMP **2016**, Williamson Act, LBNL Queued Up, InSPIRE, CEJST, SGMA basins) into a data folder, and set `FVP_DATA` to that folder (`config.py` reads it).
+2. Run the scripts in `pipeline/` in numeric order. Script 02 is resumable (re-run until it prints DONE). Scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Scripts 33a (Google Earth Engine, JavaScript) and 33b export and evaluate the AlphaEarth satellite-embedding baseline.
+3. Open the notebooks in `notebooks/` and Run All. Expected values:
+   - Notebook 02: spatial 50 km cross-validation AUC / AP of 0.935 / 0.306 (California) and 0.910 / 0.257 (Michigan).
+   - Notebook 03: share of the top 5% of land on high-quality farmland, background / physical opportunity / observed siting: California 17.8% / 42.0% / 30.1%; Michigan 24.7% / 48.9% / 66.2%.
+   - Notebook 04: share of California's new solar (2017–2025) on mapped important farmland: 21.9% with the 2016 map, 7.2% with the 2022 map.
+4. Run the web atlas locally: `pip install fastapi uvicorn`, then `uvicorn api.index:app --port 8000` inside `agrisolar/`, and open `http://localhost:8000/docs`.
 
-## Licence
-Code: MIT (see LICENSE). Precomputed atlas layers: CC BY 4.0.
+Versions used: Python 3.10.12, pandas 2.3.3, NumPy 2.2.6, SciPy 1.15.3, scikit-learn 1.7.2, LightGBM 4.7.0, SHAP 0.49.1, GeoPandas 1.1.4, rasterio 1.4.4, matplotlib 3.10.9, PyArrow 25.0.1, PyTorch 2.15.0 (script 30b).
+
+## Key definitions
+- **Grid:** 250 m cells for California and Michigan (8.97 million cells). Positives are cells with at least 50% solar cover built 2017–2025 (USPVDB); unlabeled cells are a random sample of land without solar.
+- **Full model:** gradient-boosted trees (LightGBM) on all predictors; it describes where solar was actually built (observed siting).
+- **Crop-blind model:** the same model without land-use and farmland inputs; it describes physical opportunity (sun, slope, grid, urban form, protection).
+- **High-quality farmland:** California, FMMP 2016 Prime + Statewide + Unique (≥0.5 of the cell); Michigan, NRCS gNATSGO prime, statewide or unique soils on land farmed in 2016. A soil-only definition is reported for both states.
+- **Top 5%:** the 5% of non-excluded land (not water, urban, protected, steeper than 10°, or already solar) ranked highest by a model.
+- **At risk / savable / safe:** within the top 5%, high-quality farmland / other farmland where dual use could keep farming / little farmland.
+- **Spatial cross-validation:** folds are 50 km blocks, so test cells are far from training cells. AP is average precision.
+- **Agrivoltaic fit:** crop groups by shade response (Laub et al., 2022), grazing and habitat, from the 2025 Cropland Data Layer.
+
+## Notes
+- Screening information, not site decisions. The models measure resemblance to past siting, not physical suitability alone.
+- California farmland uses the FMMP **2016** map. The 2022 map was drawn after most solar was built and raised California accuracy (AP 0.369 against 0.306); notebook 04 shows the comparison. The Williamson Act layer is from 2025.
+- Satellite embeddings are from 2017; the neural networks were trained once (one seed) on a subsample.
+- A 1 km atlas square shows the highest class inside it, so square counts overstate class area.
+- Raw data (about 21 GB) are not redistributed; every source is public. No human participants or private data were used.
+
+## Versions
+- **v1.0 (Nov 2026):** first release.
+- **v1.1 (Dec 2026):** California farmland layer changed from the 2022 to the 2016 FMMP map and every California result rerun; executed notebooks, figures and results added; new checks 41–44; atlas and API data regenerated.
+
+## Web atlas: API, MCP and deployment
+| Endpoint | Example |
+|---|---|
+| `/api/point?lat=&lon=` | `/api/point?lat=42.10&lon=-84.95` gives class, crop group, pressure, county |
+| `/api/county?name=&state=` | `/api/county?name=Fresno` |
+| `/api/counties?state=&by=&n=` | `/api/counties?state=MI&by=queue_active_mw&n=5` |
+| `/api/find?lat=&lon=&radius_km=&land_class=&crop_group=` | `/api/find?lat=36.8&lon=-120.4&radius_km=40&land_class=at_risk&crop_group=produce` |
+| `/api/state?state=` | `/api/state?state=CA` |
+| `/api/about` | methods, sources, caveats |
+
+MCP tools (Model Context Protocol, for AI assistants): `point_lookup`, `county_summary`, `rank_counties`, `find_land`, `state_summary`, `about`, served as stateless Streamable HTTP at `/mcp`. `DEMO_QUESTIONS.md` has five example questions with the tool calls and outputs. To connect Claude to a deployment: Settings, Connectors, Add custom connector, URL `https://<your-project>.vercel.app/mcp`. For Claude Desktop on one computer, add `api/local_mcp.py` as an MCP server in `claude_desktop_config.json`.
+
+Deploy (free Vercel Hobby plan, personal and non-commercial): import `agrisolar/` as a project with framework preset "Other", or run `vercel --prod` inside it. Search engines are blocked by `robots.txt`, a `noindex` meta tag and an `X-Robots-Tag` header until the paper is public. To refresh the atlas data, rerun scripts 31 (`CA` and `MI`) and 32, copy `atlas_layers_*.json` to `agrisolar/public/` and `api_layers_*.json` plus `api_counties.json` to `agrisolar/data/`, and redeploy.
+
+## License
+Code: MIT License. Result files, figures and text created for this study: CC BY 4.0. Source data belong to their public providers (USGS, USDA, NREL, LBNL, California Department of Conservation, US Census Bureau and others).
