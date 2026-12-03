@@ -19,7 +19,7 @@ for a, st, ttl in [(ax[0], 'CA', 'California'), (ax[1], 'MI', 'Michigan')]:
 fig.legend(handles=[Patch(color=cols[3], label='At risk: high-quality farmland'), Patch(color=cols[2], label='Savable: other farmland (dual use possible)'),
                     Patch(color=cols[1], label='Safe: little farmland'), Patch(color=cols[0], label='Outside top 5% / excluded')],
            loc='lower center', ncol=2, frameon=False, fontsize=10)
-plt.tight_layout(rect=(0, 0.08, 1, 1)); plt.savefig(FIG / 'classes_v06_CA_MI.png'); plt.close()
+plt.tight_layout(rect=(0, 0.08, 1, 1)); plt.savefig(FIG / 'fig5_classes_CA_MI.png'); plt.close()
 
 r = json.load(open(OUT / 'agrivoltaic_fit.json'))
 groups = [('shade_benefit_produce', 'Shade-benefit produce\n(berries, fruit, tomatoes, peppers)', '#3f8f4f'),
@@ -41,4 +41,4 @@ for k, lab, col in groups:
 a.set_yticks(range(len(bars))); a.set_yticklabels([b[2] for b in bars]); a.invert_yaxis(); a.set_xlim(0, 100)
 a.set_xlabel('Share of farmland in the class (CDL 2025), %'); a.spines[['top', 'right']].set_visible(False)
 a.legend(loc='upper center', bbox_to_anchor=(0.5, -0.14), ncol=4, fontsize=7.5, frameon=False)
-plt.tight_layout(); plt.savefig(FIG / 'rq2_agrivoltaic_fit.png', bbox_inches='tight'); plt.close(); print('ok')
+plt.tight_layout(); plt.savefig(FIG / 'fig4_agrivoltaic_fit.png', bbox_inches='tight'); plt.close(); print('ok')

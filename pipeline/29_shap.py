@@ -30,5 +30,5 @@ for ax, st in zip(axs, ['CA', 'MI']):
     ax.set_yticks(range(10)); ax.set_yticklabels([NICE.get(f, f) for f in top.index], fontsize=9); ax.set_title({'CA': 'California', 'MI': 'Michigan'}[st])
     ax.set_xlabel('Share of mean |SHAP|, %'); ax.spines[['top', 'right']].set_visible(False)
 fig.text(0.5, 0.01, 'Red: higher values raise development pressure; blue: higher values lower it; grey: mixed (|rho| < 0.3)', ha='center', fontsize=9)
-plt.tight_layout(rect=(0, 0.04, 1, 1)); plt.savefig(OUT.parent.parent / 'figures' / 'shap_top10_CA_MI.png'); plt.close()
+plt.tight_layout(rect=(0, 0.04, 1, 1)); plt.savefig(OUT.parent.parent / 'figures' / 'fig8_shap_CA_MI.png'); plt.close()
 json.dump(res, open(OUT / 'shap_results.json', 'w'), indent=1); print(json.dumps(res, indent=1))

@@ -15,4 +15,4 @@ ax.imshow(low, cmap=matplotlib.colors.ListedColormap(['#efece6']), interpolation
 im = ax.imshow(show, cmap='viridis', vmin=0.5, vmax=1, interpolation='nearest'); ax.axis('off')
 cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02); cb.set_label('Development-pressure percentile (top half shown)', fontsize=8); cb.ax.tick_params(labelsize=7)
 out = (a[m] != 1).mean(); print('outside AOA', round(float(out), 3))
-plt.tight_layout(); plt.savefig(FIG / 'fig7_transfer_aoa_v2.png', facecolor='white', bbox_inches='tight'); print('ok')
+plt.tight_layout(); plt.savefig(FIG / 'fig7_transfer_aoa.png', facecolor='white', bbox_inches='tight'); print('ok')

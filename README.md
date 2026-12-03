@@ -11,7 +11,7 @@ Author: Sri Sudheera Chitipolu, PhD student in Information Technology (Artificia
 
 Code and data archive (Zenodo): doi:10.5281/zenodo.24756067 · Live atlas: https://agrisolar-atlas.vercel.app (map at `/`, API documentation at `/docs`, MCP endpoint at `/mcp`)
 
-![Study pipeline: ingest public data, build a 250 m grid, learn two models per state, validate, produce outputs](figures/fig1_pipeline_v2.png)
+![Study pipeline: ingest public data, build a 250 m grid, learn two models per state, validate, produce outputs](figures/fig1_pipeline.png)
 
 *Figure 1. Study pipeline.*
 
@@ -28,11 +28,23 @@ agrisolar-atlas/
 ```
 | Folder | Contents | Why it is here |
 |---|---|---|
-| `notebooks/` | `01` grid, solar labels and training tables; `02` random vs spatial cross-validation, temporal test, block sizes, bootstrap intervals (Figure 6); `03` physical opportunity vs observed siting, decision classes, agrivoltaic fit (Figures 3-5); `04` California farmland-map date check (FMMP 2022 vs 2016) and a model-free rule; `05` California model applied to Michigan, area of applicability, SHAP (Figures 7-8); `06` the 1 km layers behind the web atlas | Read the analysis with its tables and figures, without running anything. Notebooks `02`, `04` and `06` also run from a fresh clone; `01`, `03` and `05` have cells that read the 250 m grid and need the processed data (see How to reproduce) |
-| `figures/` | Figures 1 and 3-8 as used in the paper | Figure 1 is a drawn diagram; the others are made in the notebooks |
+| `notebooks/` | `01` grid, solar labels, training tables, land use under new solar (Figure 2); `02` random vs spatial cross-validation, temporal test, block sizes, bootstrap intervals (Figure 6); `03` physical opportunity vs observed siting, decision classes, agrivoltaic fit (Figures 3-5); `04` California farmland-map date check (FMMP 2022 vs 2016) and a model-free rule; `05` California model applied to Michigan, area of applicability, SHAP (Figures 7-8); `06` the 1 km layers behind the web atlas | Read the analysis with its tables and figures, without running anything. Notebooks `02`, `04` and `06` also run from a fresh clone; `01`, `03` and `05` have cells that read the 250 m grid and need the processed data (see How to reproduce) |
+| `figures/` | Figures 1-8 of the paper (`fig1` ... `fig8`) | Figure 1 is a drawn diagram; Figures 2-8 are made by code in the notebooks (table below) |
 | `results/` | One JSON file per analysis (table below) | The numbers in the paper and the notebooks come from these files |
 | `pipeline/` | Numbered Python scripts that build the grid, train the models and write `results/` | Full code from public data to results |
 | `agrisolar/` | The web atlas: `public/` (map page), `api/` (web API and MCP server), `data/` (1 km layers, county summaries), `app.py`, `vercel.json`, `requirements.txt`, `DEMO_QUESTIONS.md` | Vercel needs this layout to deploy the atlas |
+
+**Figures.** File names follow the paper's figure numbers.
+| Figure | File | Made in |
+|---|---|---|
+| 1 Pipeline | `fig1_pipeline.png` | drawn diagram (not code) |
+| 2 Land use in 2016 under new solar | `fig2_land_use_under_solar.png` | notebook 01 |
+| 3 Share of top 5% on high-quality farmland | `fig3_share_hq_farmland.png` | notebook 03 |
+| 4 Agrivoltaic fit by crop group | `fig4_agrivoltaic_fit.png` | notebook 03 |
+| 5 At-risk, savable and safe land | `fig5_classes_CA_MI.png` | notebook 03 |
+| 6 Random vs spatial cross-validation | `fig6_cv.png` | notebook 02 |
+| 7 California model applied to Michigan | `fig7_transfer_aoa.png` | notebook 05 |
+| 8 SHAP explanation | `fig8_shap_CA_MI.png` | notebook 05 |
 
 **Pipeline scripts by number.** 01-03e grid, labels, land use and covariates; 04 training table; 05-06 baseline models, leakage and applicability checks; 07-08 maps and decision classes; 09-21 robustness checks, queue and equity overlays, bootstrap intervals; 22-30b learner comparison, label thresholds, crops, agrivoltaic fit, tract coverage, SHAP, neural networks; 31-32 atlas and API data; 33-34 satellite-embedding baseline and soil-based farmland class; 35-37 farmland-definition and multi-year land-use checks; 39-40 figures; 41-44 farmland-map date check, 2016 farmland layer, model-free rule, embedding check.
 
@@ -64,7 +76,7 @@ conda create -n agrisolar --override-channels -c conda-forge python=3.10 pandas 
 conda activate agrisolar
 pip install torch          # only for script 30b (neural networks)
 ```
-1. Download the public source files listed in the paper's Table 1 (USPVDB, USDA Cropland Data Layer 2014–2016, 2020, 2025, Global Solar Atlas, USGS elevation, HIFLD archive, PAD-US, gNATSGO, California FMMP **2016**, Williamson Act, LBNL Queued Up, InSPIRE, CEJST, SGMA basins) into a data folder, and set `FVP_DATA` to that folder (`config.py` reads it).
+1. Download the public source files listed under **Data sources** below into a data folder with `raw/` and `processed/` inside, and set `FVP_DATA` to that folder (`pipeline/config.py` reads it).
 2. Run the scripts in `pipeline/` in numeric order. Script 02 is resumable (re-run until it prints DONE). Scripts 28 and 32 also read census-tract covariates from `FVP_P2`. Script 33 evaluates the AlphaEarth satellite-embedding baseline from embeddings exported with Google Earth Engine.
 3. Open the notebooks in `notebooks/` and Run All (notebooks `02`, `04` and `06` run directly from a clone; `01`, `03` and `05` read the processed grid from `FVP_DATA`). Expected values:
    - Notebook 02: spatial 50 km cross-validation AUC / AP of 0.935 / 0.306 (California) and 0.910 / 0.257 (Michigan).
@@ -73,6 +85,30 @@ pip install torch          # only for script 30b (neural networks)
 4. Run the web atlas locally: `pip install fastapi uvicorn`, then `uvicorn api.index:app --port 8000` inside `agrisolar/`, and open `http://localhost:8000/docs`.
 
 Versions used: Python 3.10.12, pandas 2.3.3, NumPy 2.2.6, SciPy 1.15.3, scikit-learn 1.7.2, LightGBM 4.7.0, SHAP 0.49.1, GeoPandas 1.1.4, rasterio 1.4.4, matplotlib 3.10.9, PyArrow 25.0.1, PyTorch 2.15.0 (script 30b).
+
+## Data sources
+All inputs are public; raw files are not redistributed (about 21 GB). Full references are in the paper.
+| Layer | Source | Vintage |
+|---|---|---|
+| Solar installations (labels) | [USPVDB](https://doi.org/10.1038/s41597-023-02644-8), U.S. Large-Scale Solar Photovoltaic Database (Fujita et al., 2023) | April 2026 |
+| Interconnection queue | [LBNL Queued Up](https://emp.lbl.gov/queues) (Rand et al., 2026) | through 2025 |
+| Agrivoltaic sites | [InSPIRE agrivoltaics map](https://openei.org/wiki/InSPIRE/Agrivoltaics_Map), NREL | accessed 2026-11-23 |
+| Land use and crops | [USDA NASS Cropland Data Layer](https://www.nass.usda.gov/Research_and_Science/Cropland/) | 2014-2016, 2020, 2025 |
+| Crop yields | USDA NASS, Michigan annual crop summary 2023; California Agricultural Statistics Review 2022-2023 (CDFA and USDA NASS) | 2023 |
+| Solar resource, climate | [Global Solar Atlas 2.0](https://globalsolaratlas.info) (Solargis and World Bank Group), CC BY 4.0 | long-term average |
+| Terrain | USGS 3D Elevation Program | 2026 service |
+| Grid | [HIFLD archive](https://source.coop/seerai/hifld) (Seer AI): substations, transmission lines | c. 2021 |
+| Urban areas | U.S. Census Bureau TIGER/Line 2024, 2020 Census urban areas | 2020 |
+| Protected land | [PAD-US 4.1](https://doi.org/10.5066/P96WBCHS), USGS Gap Analysis Project | 2024-2025 |
+| Soil farmland class | [gNATSGO](https://nrcs.app.box.com/v/soils), USDA NRCS (prime, statewide, unique importance) | October 2026 release |
+| California farmland | [FMMP Important Farmland **2016**](https://gis.data.cnra.ca.gov/datasets/cadoc::california-important-farmland-2016-2), California Department of Conservation | 2016 |
+| California farmland contracts | Williamson Act enrollment, California Department of Conservation | 2025 |
+| Zoning, Michigan | Graham Sustainability Institute ordinance data, via [Owusu-Obeng et al. (2025)](https://doi.org/10.5281/zenodo.14983655) | August 2024 |
+| Zoning, California and Michigan | [NREL U.S. solar siting regulation and zoning ordinances](https://doi.org/10.25984/3363739), Open Energy Data Initiative (LLM-collected) | December 2025 |
+| Disadvantaged communities | [Climate and Economic Justice Screening Tool 2.0](https://screening-tools.com/climate-economic-justice-screening-tool), restored copy (Public Environmental Data Partners) | December 2024 |
+| Food access, income, rural status | USDA ERS [Food Access Research Atlas](https://www.ers.usda.gov/data-products/food-access-research-atlas/documentation) | 2025 / 2019 |
+| Groundwater, California | [DWR SGMA basin prioritization](https://data.cnra.ca.gov); critically overdrafted basins | 2019 |
+| Satellite embeddings | Google AlphaEarth Foundations annual embeddings, via Google Earth Engine | 2017 |
 
 ## Key definitions
 - **Grid:** 250 m cells for California and Michigan (8.97 million cells). Positives are cells with at least 50% solar cover built 2017–2025 (USPVDB); unlabeled cells are a random sample of land without solar.

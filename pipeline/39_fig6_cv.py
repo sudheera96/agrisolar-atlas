@@ -12,4 +12,4 @@ for k,(n,v) in enumerate(vals.items()):
     for xi,vi in zip(x+(k-1.5)*w,v): ax.text(xi,vi+0.015,f"{vi:.2f}",ha="center",fontsize=7)
 ax.set_xticks(x); ax.set_xticklabels(["Random CV","Spatial block CV (50 km)"]); ax.set_ylabel("Average precision"); ax.set_ylim(0,1.08)
 ax.spines[["top","right"]].set_visible(False); ax.legend(ncol=2,fontsize=7,frameon=False,loc="upper right")
-plt.tight_layout(); plt.savefig("fig6_cv_v2.png",facecolor="white"); print("ok")
+plt.tight_layout(); plt.savefig("fig6_cv.png",facecolor="white"); print("ok")
