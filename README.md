@@ -92,7 +92,7 @@ All inputs are public; raw files are not redistributed (about 21 GB). Full refer
 |---|---|---|
 | Solar installations (labels) | [USPVDB](https://doi.org/10.1038/s41597-023-02644-8), U.S. Large-Scale Solar Photovoltaic Database (Fujita et al., 2023) | April 2026 |
 | Interconnection queue | [LBNL Queued Up](https://emp.lbl.gov/queues) (Rand et al., 2026) | through 2025 |
-| Agrivoltaic sites | [InSPIRE agrivoltaics map](https://openei.org/wiki/InSPIRE/Agrivoltaics_Map), NREL | accessed 2026-11-23 |
+| Agrivoltaic sites | [InSPIRE agrivoltaics map](https://openei.org/wiki/InSPIRE/Agrivoltaics_Map), NREL (now National Laboratory of the Rockies) | accessed 2026-11-23 |
 | Land use and crops | [USDA NASS Cropland Data Layer](https://www.nass.usda.gov/Research_and_Science/Cropland/) | 2014-2016, 2020, 2025 |
 | Crop yields | USDA NASS, Michigan annual crop summary 2023; California Agricultural Statistics Review 2022-2023 (CDFA and USDA NASS) | 2023 |
 | Solar resource, climate | [Global Solar Atlas 2.0](https://globalsolaratlas.info) (Solargis and World Bank Group), CC BY 4.0 | long-term average |
@@ -145,5 +145,12 @@ MCP tools (Model Context Protocol, for AI assistants): `point_lookup`, `county_s
 
 Deploy (free Vercel Hobby plan, personal and non-commercial): import `agrisolar/` as a project with framework preset "Other", or run `vercel --prod` inside it. Search engines are blocked by `robots.txt`, a `noindex` meta tag and an `X-Robots-Tag` header until the paper is public. To refresh the atlas data, rerun scripts 31 (`CA` and `MI`) and 32, copy `atlas_layers_*.json` to `agrisolar/public/` and `api_layers_*.json` plus `api_counties.json` to `agrisolar/data/`, and redeploy.
 
-## License
-Code: MIT License. Result files, figures and text created for this study: CC BY 4.0. Source data belong to their public providers (USGS, USDA, NREL, LBNL, California Department of Conservation, US Census Bureau and others).
+## License and attribution
+- **Code:** MIT License.
+- **Result files, figures and text created for this study:** CC BY 4.0. This is compatible with the inputs, because none of them carries a share-alike or non-commercial term.
+- **Source data:** raw files are not redistributed, and each source stays under its provider's terms. Four inputs have a CC BY 4.0 licence that requires credit, which this repository gives here:
+  - The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind.
+  - HIFLD archive: SeerAI, Inc. (2025), https://source.coop/seerai/hifld.
+  - Queued Up data file: Lawrence Berkeley National Laboratory and GridTracker.
+  - U.S. Solar Siting Regulation and Zoning Ordinances (2025): NREL (now National Laboratory of the Rockies), Open Energy Data Initiative.
+- Global Solar Atlas 2.0 (Solargis and World Bank Group) is CC BY 4.0 as well. The other sources are federal, state or university data used under their published terms; their licences should be checked again before the repository is made public, in particular the California FMMP 2016 map, the Williamson Act layer, the Graham Sustainability Institute zoning data and the CEJST restored copy.
