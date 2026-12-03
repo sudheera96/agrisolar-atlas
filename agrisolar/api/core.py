@@ -6,7 +6,7 @@ from functools import lru_cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('AGRISOLAR_DATA', os.path.join(HERE, '..', 'data'))
-VERSION = '1.0 (2026-12-02)'
+VERSION = '1.1 (2026-12-03)'
 CLASS = {0: None, 1: 'safe', 2: 'savable', 3: 'at risk'}
 CLASS_DEF = {'at risk': 'high-quality farmland in the top 5% of development pressure',
              'savable': 'other farmland in the top 5%, where dual use (agrivoltaics) could keep farming',
@@ -143,7 +143,7 @@ def about():
             'methods': 'Gradient-boosted positive-unlabeled models of development pressure trained on solar built 2017-2025 (USPVDB) with 2016 predictors; '
                        'spatial 50 km block cross-validation; crop shade-response groups from Laub et al. (2022); grazing evidence from Andrew et al. (2021).',
             'sources': ['USPVDB (Fujita et al., 2023)', 'USDA NASS Cropland Data Layer 2016, 2025', 'Global Solar Atlas 2.0', 'USGS 3DEP', 'HIFLD archive (c. 2021)',
-                        'PAD-US 4.1', 'California FMMP 2022', 'NRCS gNATSGO (2026)', 'CA DWR SGMA 2019', 'LBNL Queued Up (data through 2025)', 'CDC PLACES 2025', 'USDA ERS Food Access Research Atlas'],
-            'caveats': ['Screening information, not site decisions: spatial cross-validation average precision is 0.37 (CA) and 0.26 (MI).',
+                        'PAD-US 4.1', 'California FMMP 2016', 'NRCS gNATSGO (2026)', 'CA DWR SGMA 2019', 'LBNL Queued Up (data through 2025)', 'CDC PLACES 2025', 'USDA ERS Food Access Research Atlas'],
+            'caveats': ['Screening information, not site decisions: spatial cross-validation average precision is 0.31 (CA) and 0.26 (MI).',
                         'Development pressure measures resemblance to past siting, not suitability.',
                         'Cite the paper: Chitipolu, S. S. (2026). Solar Development on High-Quality Farmland and Agrivoltaic Potential in California and Michigan Using Machine Learning.']}
