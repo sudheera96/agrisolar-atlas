@@ -3,3 +3,6 @@ __pycache__/
 /Data/
 !agrisolar/data/
 *.tif
+
+.vercel
+.env*
